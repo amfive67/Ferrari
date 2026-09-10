@@ -19,8 +19,14 @@ A polished React 19 + TypeScript + Tailwind 4 editorial catalog for Ferrari road
 
 ```bash
 pnpm install
+Copy-Item .env.example .env.local
+# Edit .env.local and set VITE_OPENROUTER_API_KEY to your OpenRouter key.
 pnpm dev
 ```
+
+The assistant requires an OpenRouter API key. Create one at https://openrouter.ai/keys, put it in `.env.local`, and restart Vite after changing it. Never commit `.env.local` or publish the key.
+
+For a Vercel deployment, add `VITE_OPENROUTER_API_KEY` in the project Settings under Environment Variables, enable it for the deployment environment, and redeploy.
 
 ## Validate and build
 
