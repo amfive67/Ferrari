@@ -398,11 +398,13 @@ export default function Home() {
       const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST", signal: controller.signal,
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${OPENROUTER_API_KEY}`, "HTTP-Referer": window.location.origin, "X-Title": "Ferrari Models Archive" },
-        body: JSON.stringify({ model: "openai/gpt-4o-mini", temperature: 0.2, messages: [
-          { role: "system", content: `You are the Ferrari Archive client assistant. Give concise answers about Ferrari history, ownership context, model positioning, and specs. Use this archive data: ${models.map((item) => `${item.name}: ${item.power}, ${item.zeroToSixty} 0-100 km/h, ${item.topSpeed}, ${item.engine}, ${item.drivetrain}, ${item.weight}`).join("; ")}. Background facts: ${ferrariFacts.map((item) => `${item.label}: ${item.value} — ${item.copy}`).join("; ")}. If a figure is not here, say it needs confirmation from Ferrari. Never invent exact specs or pricing.` },
-          ...chatMessages.map((item) => ({ role: item.role, content: item.content })),
-          { role: "user", content: message },
-        ] }),
+        body: JSON.stringify({
+          model: "openai/gpt-4o-mini", temperature: 0.2, messages: [
+            { role: "system", content: `You are the Ferrari Archive client assistant. Give concise answers about Ferrari history, ownership context, model positioning, and specs. Use this archive data: ${models.map((item) => `${item.name}: ${item.power}, ${item.zeroToSixty} 0-100 km/h, ${item.topSpeed}, ${item.engine}, ${item.drivetrain}, ${item.weight}`).join("; ")}. Background facts: ${ferrariFacts.map((item) => `${item.label}: ${item.value} — ${item.copy}`).join("; ")}. If a figure is not here, say it needs confirmation from Ferrari. Never invent exact specs or pricing.` },
+            ...chatMessages.map((item) => ({ role: item.role, content: item.content })),
+            { role: "user", content: message },
+          ]
+        }),
       });
       if (!response.ok) {
         let detail = "";
@@ -451,7 +453,7 @@ export default function Home() {
 
       <section className="relative mx-auto grid min-h-[calc(100vh-76px)] max-w-[1440px] grid-cols-1 items-end px-5 pb-10 pt-10 sm:px-8 lg:grid-cols-[0.86fr_1.14fr] lg:px-12 lg:pb-14 lg:pt-16">
         <div className="absolute inset-y-0 right-0 w-full overflow-hidden lg:w-[69%]">
-          <img src={hero.image} alt="Ferrari 12Cilindri" className="hero-image h-full w-full object-cover object-center opacity-85" />
+          <img src={hero.image} alt="Ferrari 12Cilindri" className="hero-image h-full w-full object-cover object-[58%_center] opacity-85 lg:object-center" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0b] via-[#0a0a0b]/72 to-transparent lg:via-[#0a0a0b]/45" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b] via-transparent to-[#0a0a0b]/30" />
         </div>
@@ -485,15 +487,15 @@ export default function Home() {
             <span className="ml-auto hidden font-mono text-[10px] uppercase tracking-[0.16em] text-white/32 sm:block">{filteredModels.length.toString().padStart(2, "0")} / 12 models</span>
           </div>
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {filteredModels.map((model, index) => <article key={model.id} className={`model-card group ${index === 0 && activeFilter === "All models" ? "xl:col-span-2" : ""}`}>
-              <div className={`relative min-h-[300px] overflow-hidden bg-gradient-to-br ${model.accent} ${index === 0 && activeFilter === "All models" ? "xl:min-h-[450px]" : ""}`}>
-                <img src={model.image} alt={model.name} className="absolute inset-0 h-full w-full object-cover opacity-70 mix-blend-screen grayscale-[0.08] transition duration-700 ease-out group-hover:scale-105 group-hover:opacity-88" />
+            {filteredModels.map((model, index) => <article key={model.id} className={`model-card group min-w-0 ${index === 0 && activeFilter === "All models" ? "xl:col-span-2" : ""}`}>
+              <div className={`relative aspect-[4/3] min-h-[260px] overflow-hidden bg-gradient-to-br sm:min-h-[300px] ${model.accent} ${index === 0 && activeFilter === "All models" ? "xl:aspect-auto xl:min-h-[450px]" : ""}`}>
+                <img src={model.image} alt={model.name} className="absolute inset-0 block h-full w-full object-cover object-center opacity-70 mix-blend-screen grayscale-[0.08] transition duration-700 ease-out group-hover:scale-105 group-hover:opacity-88" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0d] via-transparent to-black/25" />
                 <div className="absolute left-5 top-5 flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#d00c1e]" /><span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60">{model.family}</span></div>
                 <button onClick={() => toggleFavorite(model.id)} aria-label={`Save ${model.name}`} className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/20 p-2 text-white/65 backdrop-blur transition hover:border-white/50 hover:text-white"><Heart size={14} fill={favorites.includes(model.id) ? "currentColor" : "none"} /></button>
                 <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6"><div className="mb-2 font-mono text-[10px] uppercase tracking-[0.15em] text-white/45">{model.year} / {model.tag}</div><h3 className="font-display text-4xl uppercase leading-none tracking-[-0.04em] text-white sm:text-5xl">{model.name}</h3><div className="mt-5 flex items-center justify-between gap-4 border-t border-white/15 pt-4"><div className="flex gap-4"><Stat label="Power" value={model.power} /><Stat label="0—100" value={model.zeroToSixty} /></div><button onClick={() => openDossier(model)} className="flex shrink-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/72 transition hover:text-white">Dossier <ArrowUpRight size={14} /></button></div></div>
               </div>
-              <div className="flex items-center justify-between gap-3 bg-[#18181b] px-5 py-3.5"><p className="line-clamp-1 font-serif text-sm text-white/45">{model.blurb}</p><button onClick={() => toggleCompare(model.id)} className={`shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] transition ${compare.includes(model.id) ? "text-[#ef3340]" : "text-white/35 hover:text-white"}`}>{compare.includes(model.id) ? "Added" : "+ Compare"}</button></div>
+              <div className="flex min-h-[62px] items-center justify-between gap-3 bg-[#18181b] px-5 py-3.5"><p className="line-clamp-2 font-serif text-sm leading-snug text-white/45">{model.blurb}</p><button onClick={() => toggleCompare(model.id)} className={`shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] transition ${compare.includes(model.id) ? "text-[#ef3340]" : "text-white/35 hover:text-white"}`}>{compare.includes(model.id) ? "Added" : "+ Compare"}</button></div>
             </article>)}
           </div>
           {!filteredModels.length && <div className="py-24 text-center"><p className="font-display text-3xl uppercase text-white/50">No model found</p><button onClick={() => { setQuery(""); setActiveFilter("All models"); }} className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-[#ef3340]">Reset filters</button></div>}
