@@ -1,38 +1,55 @@
 # Ferrari Models Archive
 
-A polished React 19 + TypeScript + Tailwind 4 editorial catalog for Ferrari road cars.
+A standalone, cinematic catalog of twelve Ferrari road cars — built with pure HTML, CSS, and JavaScript. No framework, no build step.
 
-## Included
+## Run it
 
-- Responsive dark editorial interface inspired by trackside archives
-- 12 model dossiers across Sports Car, Grand Tourer, Special Series, Icona, and Four-door V12 families
-- Searchable/filterable collection
-- Model dossier modal with powertrain, acceleration, top speed, engine, drivetrain, weight, and indicative price
-- Favorites and up-to-three-model comparison table
-- Interactive dossier gallery with engine specification tables
-- Ferrari history timeline spanning 1947 to the present
-- Lightweight Atelier configurator for model, exterior paint, and interior trim
-- Responsive mobile navigation and reduced-motion support
-- WebDev-hosted visual assets in `manus-storage`
+Run these commands from the repository root (recommended, so favourites, builds, and shortlists persist reliably):
 
-## Run locally
-
-```bash
-pnpm install
-Copy-Item .env.example .env.local
-# Edit .env.local and set VITE_OPENROUTER_API_KEY to your OpenRouter key.
-pnpm dev
+```powershell
+npx serve .
 ```
 
-The assistant requires an OpenRouter API key. Create one at https://openrouter.ai/keys, put it in `.env.local`, and restart Vite after changing it. Never commit `.env.local` or publish the key.
+Or with Python:
 
-For a Vercel deployment, add `VITE_OPENROUTER_API_KEY` in the project Settings under Environment Variables, enable it for the deployment environment, and redeploy.
-
-## Validate and build
-
-```bash
-pnpm check
-pnpm build
+```powershell
+python -m http.server 4173
 ```
 
-The site is a frontend-only static project. Ferrari model specifications are presented as editorial/indicative content rather than an official Ferrari configurator or price list.
+Then open `http://localhost:4173`.
+
+## What's inside
+
+- **Collection** — twelve models, family filters, live text search, FLIP-filter animation, featured chassis, spot-lit cards, dossiers with a crop-based gallery.
+- **Search palette** — full-screen search with keyboard navigation (`Ctrl/⌘ K` or `/`).
+- **Garage** — save models, persist them in `localStorage`, and revisit saved atelier specifications.
+- **Comparison** — pin up to three chassis, see best figures highlighted, and open a side-by-side table.
+- **Atelier** — choose a chassis, paint, and interior; save the sketch to the garage.
+- **Heritage rail** — draggable, scrollable timeline from 1947 to today.
+- **Concierge** — a local, rule-based assistant that answers from this collection only.
+- **Motion & accessibility** — intro curtain, scroll progress, scroll spy, reveal-on-scroll, magnetic buttons, focus trapping, ESC/arrow-key support, and reduced-motion handling.
+
+## Structure
+
+```
+.
+├─ index.html
+├─ css/
+│  ├─ base.css        tokens, typography, header, intro
+│  ├─ hero.css        hero, ticker, collection, cards
+│  ├─ sections.css    philosophy, heritage, atelier, intel, concierge, footer
+│  ├─ overlays.css    search, garage, dossiers, comparison, toasts
+│  └─ responsive.css  breakpoints and reduced motion
+├─ js/
+│  ├─ data.js         models, facts, timeline, paint/trim data
+│  ├─ app.js          core state, cards, overlays, dossiers, favourites
+│  └─ extras.js       search, atelier, concierge, rail, keyboard wiring
+└─ assets/            twelve local model photographs
+```
+
+## Notes
+
+- Figures and prices are editorial and indicative; they are not a Ferrari price list.
+- This is an independent archive, not affiliated with Ferrari S.p.A.
+- Fonts are loaded from Google Fonts (Barlow Condensed, Cormorant Garamond, IBM Plex Mono) with local fallbacks.
+- To change the collection, edit `js/data.js`. To adjust the palette, tokens live at the top of `css/base.css`.

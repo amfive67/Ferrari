@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="A cinematic, editorial archive of Ferrari road cars — dossiers, specifications, heritage, an atelier configurator and an archive concierge." />
+  <meta name="theme-color" content="#0a0a0b" />
+  <title>Ferrari Models Archive — The Art of Motion</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 80'%3E%3Cpath d='M32 0 64 9v71H0V9z' fill='%23d00c1e'/%3E%3Ctext x='32' y='58' font-family='Georgia' font-size='46' font-style='italic' font-weight='700' fill='%23f5eee5' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/overlays.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <noscript>
+    <style>
+      .intro {
+        display: none !important;
+      }
+
+      .model-grid {
+        display: none;
+      }
+    </style>
+  </noscript>
+
+  <!-- Inline icon system -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4 12h16M14 6l6 6-6 6" />
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 4v16M6 14l6 6 6-6" />
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 5-7 7 7 7" />
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7" />
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path
+        d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m16.6 16.6 4.4 4.4" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="7" height="16" rx="1" />
+      <rect x="14" y="4" width="7" height="16" rx="1" />
+      <path d="M6.5 9h0M6.5 12h0M17.5 9h0M17.5 12h0" />
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M3 7h18M3 12h13M3 17h18" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4 12.5 5 5L20 6.5" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24">
+      <path d="M22 2 11 13" />
+      <path d="m22 2-7 20-4-9-9-4 20-7z" />
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+      <path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 4.5 6v5.5c0 4.6 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.9 7.5-9.5V6L12 3z" />
+      <path d="m8.8 12.1 2.1 2.1 4.4-4.4" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 10v7M14 10v7" />
+    </symbol>
+    <symbol id="i-drag" viewBox="0 0 24 24">
+      <path d="M8 8 4 12l4 4M16 8l4 4-4 4M4 12h16" />
+    </symbol>
+    <symbol id="i-route" viewBox="0 0 24 24">
+      <circle cx="6" cy="6" r="2.5" />
+      <circle cx="18" cy="18" r="2.5" />
+      <path d="M8.5 6H14a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8h5.5" />
+    </symbol>
+  </svg>
+
+  <!-- Intro curtain -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-brand">
+      <span class="intro-shield">F</span>
+      <span class="intro-word">Ferrari</span>
+      <span class="intro-sub">Models archive</span>
+    </div>
+    <div class="intro-line"><span></span></div>
+    <div class="intro-meta">
+      <span>Maranello · Italia</span>
+      <span>MMXXVI</span>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Ferrari Models Archive — back to top">
+        <span class="brand-shield">F</span>
+        <span class="brand-lockup">
+          <span class="brand-word">Ferrari</span>
+          <span class="brand-sub">Models archive</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a class="nav-link" href="#collection" data-nav>Collection</a>
+        <a class="nav-link" href="#philosophy" data-nav>Philosophy</a>
+        <a class="nav-link" href="#history" data-nav>Heritage</a>
+        <a class="nav-link" href="#atelier" data-nav>Atelier</a>
+        <a class="nav-link" href="#intel" data-nav>Intel</a>
+        <a class="nav-link" href="#concierge" data-nav>Concierge</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" id="searchTrigger" aria-label="Search the archive">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-search" />
+          </svg>
+          <span class="search-trigger-label">Search</span>
+          <kbd class="keycap">⌘K</kbd>
+        </button>
+        <button class="icon-btn" type="button" id="compareTrigger" aria-label="Open comparison">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-compare" />
+          </svg>
+          <span class="count-badge" data-compare-count hidden>0</span>
+        </button>
+        <button class="icon-btn" type="button" id="favoritesTrigger" aria-label="Open saved models">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-heart" />
+          </svg>
+          <span class="count-badge" data-favorite-count hidden>0</span>
+        </button>
+        <button class="menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobileMenu">
+          <span class="menu-btn-lines" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a class="m-link" href="#collection" style="--i:0"><span>Collection</span><span class="m-index">01</span></a>
+      <a class="m-link" href="#philosophy" style="--i:1"><span>Philosophy</span><span class="m-index">02</span></a>
+      <a class="m-link" href="#history" style="--i:2"><span>Heritage</span><span class="m-index">03</span></a>
+      <a class="m-link" href="#atelier" style="--i:3"><span>Atelier</span><span class="m-index">04</span></a>
+      <a class="m-link" href="#intel" style="--i:4"><span>Intel</span><span class="m-index">05</span></a>
+      <a class="m-link" href="#concierge" style="--i:5"><span>Concierge</span><span class="m-index">06</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <button class="btn btn--solid mobile-search-btn" type="button" data-open-search>
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-search" />
+        </svg>
+        Search the archive
+      </button>
+      <div class="mobile-menu-meta">
+        <span>Maranello · 1947</span>
+        <span>Independent editorial archive</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home" aria-label="Ferrari — the art of motion">
+      <div class="hero-media" id="heroMedia">
+        <img src="assets/12cilindri.jpg" alt="Ferrari 12Cilindri in Rosso Corsa" fetchpriority="high" />
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <span class="hero-side" aria-hidden="true">Maranello · Italia — 44.5375° N, 10.7924° E</span>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="eyebrow-index">Issue 01</span> / The current collection</p>
+          <h1 class="hero-title" aria-label="The art of motion">
+            <span class="line"><span class="line-inner">The art</span></span>
+            <span class="line"><span class="line-inner"><em>of</em> motion<span class="red-dot">.</span></span></span>
+          </h1>
+          <p class="hero-sub">A field guide to Ferrari's road cars — from uncompromising V12s to the next generation of
+            electric-assisted icons.</p>
+          <div class="hero-actions">
+            <a class="btn btn--solid magnetic" href="#collection">
+              Explore the collection
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-arrow-down" />
+              </svg>
+            </a>
+            <a class="btn btn--outline magnetic" href="#history">
+              Our heritage
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-arrow-up-right" />
+              </svg>
+            </a>
+            <span class="hero-curated">Curated / MMXXVI</span>
+          </div>
+        </div>
+
+        <aside class="hero-feature" aria-label="Featured chassis">
+          <p class="hero-feature-label">Featured chassis</p>
+          <p class="hero-feature-name">12Cilindri</p>
+          <div class="hero-feature-specs">
+            <span>830 cv</span><i></i><span>V12 / RWD</span>
+          </div>
+          <button class="hero-feature-link" type="button" data-dossier="12cilindri">
+            Open dossier
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-arrow-up-right" />
+            </svg>
+          </button>
+        </aside>
+      </div>
+
+      <a class="scroll-cue" href="#collection" aria-label="Scroll to the collection">
+        <span class="scroll-cue-track"><i></i></span>
+        <span>Scroll to discover</span>
+      </a>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-group">
+          <span>Maranello, Italia</span><i>◆</i><span>Founded 1947</span><i>◆</i><span>Rosso
+            Corsa</span><i>◆</i><span>Scuderia Ferrari</span><i>◆</i><span>Twelve chassis</span><i>◆</i><span>Formula 1
+            since 1950</span><i>◆</i><span>Tailor Made</span><i>◆</i>
+        </span>
+        <span class="ticker-group">
+          <span>Maranello, Italia</span><i>◆</i><span>Founded 1947</span><i>◆</i><span>Rosso
+            Corsa</span><i>◆</i><span>Scuderia Ferrari</span><i>◆</i><span>Twelve chassis</span><i>◆</i><span>Formula 1
+            since 1950</span><i>◆</i><span>Tailor Made</span><i>◆</i>
+        </span>
+      </div>
+    </div>
+
+    <!-- Collection -->
+    <section class="collection" id="collection">
+      <div class="container">
+        <div class="split-head">
+          <div data-reveal>
+            <p class="eyebrow"><span class="eyebrow-index">01</span> / Current collection</p>
+            <h2 class="section-title">Every model<br /><span class="dim">has a pulse.</span></h2>
+          </div>
+          <div class="split-head-copy" data-reveal style="--d:120ms">
+            <p class="lede">The complete lineup, rendered in the language of performance. Select a chassis to open its
+              full dossier.</p>
+            <p class="count-line"><span id="visibleCount">12</span> / 12 chassis · 2026 edition</p>
+          </div>
+        </div>
+
+        <div class="collection-toolbar">
+          <div class="filters" role="group" aria-label="Filter models" id="filters"></div>
+          <label class="toolbar-search" for="filterSearch">
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-search" />
+            </svg>
+            <input id="filterSearch" type="search" placeholder="Filter this collection" autocomplete="off" />
+          </label>
+          <span class="toolbar-count" id="toolbarCount">12 / 12</span>
+        </div>
+
+        <div class="model-grid" id="modelGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-kicker">No chassis found</p>
+          <h3>Try a different line.</h3>
+          <p>No model in this archive matches that search. Clear the filters and start again.</p>
+          <button class="btn btn--solid" type="button" id="resetFilters">Reset the archive</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="philosophy light" id="philosophy">
+      <span class="giant-word" data-parallax="0.06" aria-hidden="true">V12</span>
+      <div class="container philosophy-grid">
+        <div data-reveal>
+          <p class="eyebrow eyebrow--light"><span class="eyebrow-index">02</span> / The philosophy</p>
+          <h2 class="section-title">Nothing<br /><span class="red">ordinary.</span></h2>
+        </div>
+        <div class="philosophy-body">
+          <div class="quote" data-reveal>
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p>A Ferrari is not simply a car. It is the physical expression of an idea: that performance can be
+              beautiful.</p>
+          </div>
+          <div class="principles" data-reveal style="--d:120ms">
+            <article class="principle">
+              <span class="principle-index">01 / Sound</span>
+              <h3>Every cylinder has a voice.</h3>
+              <p>The orchestra starts before the light turns green.</p>
+            </article>
+            <article class="principle">
+              <span class="principle-index">02 / Form</span>
+              <h3>Function, sculpted.</h3>
+              <p>The silhouette becomes unmistakable at a glance.</p>
+            </article>
+            <article class="principle">
+              <span class="principle-index">03 / Feeling</span>
+              <h3>Numbers tell the story.</h3>
+              <p>The sensation is what makes it worth telling.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage / timeline -->
+    <section class="history" id="history">
+      <div class="container">
+        <div class="history-head">
+          <div data-reveal>
+            <p class="eyebrow"><span class="eyebrow-index">03</span> / Since 1947</p>
+            <h2 class="section-title">A lineage<br /><span class="red">in motion.</span></h2>
+          </div>
+          <div class="history-aside" data-reveal style="--d:100ms">
+            <p class="lede">From a hand-built V12 to hybrid hypercars, every era adds a new definition of the road car.
+            </p>
+            <div class="rail-controls" aria-label="Timeline controls">
+              <button class="rail-btn" type="button" id="railPrev" aria-label="Earlier era">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-chevron-left" />
+                </svg>
+              </button>
+              <button class="rail-btn" type="button" id="railNext" aria-label="Later era">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-chevron-right" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline" data-reveal>
+          <div class="timeline-track" id="timelineTrack" tabindex="0"
+            aria-label="Ferrari timeline, scroll horizontally"></div>
+          <div class="rail-progress" aria-hidden="true"><span id="railProgress"></span></div>
+          <div class="rail-hint">
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-drag" />
+            </svg>
+            <span>Drag or scroll horizontally</span>
+            <span class="rail-count" id="railCount">08 eras</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atelier -->
+    <section class="atelier light" id="atelier">
+      <div class="container">
+        <div class="split-head">
+          <div data-reveal>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow-index">04</span> / Atelier configurator</p>
+            <h2 class="section-title">Make it<br /><span class="red">yours.</span></h2>
+          </div>
+          <div class="split-head-copy" data-reveal style="--d:120ms">
+            <p class="lede">A lightweight first sketch of your Ferrari. Choose the chassis, paint and cabin mood.</p>
+          </div>
+        </div>
+
+        <div class="atelier-grid" data-reveal>
+          <div class="atelier-preview">
+            <span class="preview-frame" aria-hidden="true"></span>
+            <div class="preview-glow" id="previewGlow" aria-hidden="true"></div>
+            <img class="preview-img" id="previewImage" src="assets/12cilindri.jpg"
+              alt="Ferrari 12Cilindri atelier preview" />
+            <div class="preview-vignette" aria-hidden="true"></div>
+
+            <div class="preview-head">
+              <div>
+                <p class="eyebrow">Atelier preview</p>
+                <p class="preview-family" id="previewFamily">Grand Tourer · 2024—</p>
+                <h3 class="preview-name" id="previewName">12Cilindri</h3>
+              </div>
+              <span class="paint-dot" id="previewDot" aria-hidden="true"></span>
+            </div>
+
+            <div class="preview-foot">
+              <div>
+                <span class="preview-label">Exterior / interior</span>
+                <strong id="previewSpec">Rosso Corsa / Nero leather</strong>
+              </div>
+              <span class="preview-concept">Concept 01</span>
+            </div>
+          </div>
+
+          <div class="config-panel">
+            <div class="config-group">
+              <div class="config-head">
+                <span class="config-label">01 / Select model</span>
+                <span class="config-note">Twelve chassis available</span>
+              </div>
+              <div class="config-chips" id="modelChips"></div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-head">
+                <span class="config-label">02 / Exterior color</span>
+                <span class="config-note" id="paintFinish">Signature gloss</span>
+              </div>
+              <div class="swatch-grid" id="paintSwatches"></div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-head">
+                <span class="config-label">03 / Interior trim</span>
+                <span class="config-note" id="trimDetail">Tone-on-tone cabin</span>
+              </div>
+              <div class="trim-grid" id="trimOptions"></div>
+            </div>
+
+            <div class="config-summary">
+              <div>
+                <span class="config-label">Your specification</span>
+                <strong id="buildSummary">12Cilindri · Rosso Corsa / Nero leather</strong>
+                <button class="reset-link" type="button" id="resetBuild">Reset to first sketch</button>
+              </div>
+              <button class="btn btn--solid magnetic" type="button" id="saveBuild">
+                Save build
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow-up-right" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intel -->
+    <section class="intel" id="intel">
+      <div class="container">
+        <div class="split-head">
+          <div data-reveal>
+            <p class="eyebrow"><span class="eyebrow-index">05</span> / Ferrari intel</p>
+            <h2 class="section-title">Beyond the<br /><span class="red">numbers.</span></h2>
+          </div>
+          <div class="split-head-copy" data-reveal style="--d:120ms">
+            <p class="lede">The context behind the badge: heritage, engineering language, racing culture, and the
+              details clients ask about most.</p>
+          </div>
+        </div>
+
+        <div class="intel-grid" id="intelGrid" data-reveal></div>
+        <p class="spec-note"><svg class="icon" aria-hidden="true">
+            <use href="#i-shield" />
+          </svg> Archive note / Performance and pricing figures are indicative and should be confirmed with Ferrari for
+          a purchase decision.</p>
+      </div>
+    </section>
+
+    <!-- Concierge -->
+    <section class="concierge light" id="concierge">
+      <div class="container concierge-grid">
+        <div class="concierge-copy" data-reveal>
+          <p class="eyebrow eyebrow--light"><span class="eyebrow-index">06</span> / Client assistant</p>
+          <h2 class="section-title">Ask the<br /><span class="red">archive.</span></h2>
+          <p class="lede">A local intelligence for fast, friendly explanations of the models, specs, and differences in
+            this collection.</p>
+          <div class="prompt-chips" aria-label="Suggested questions">
+            <button class="prompt-chip" type="button" data-prompt="Which Ferrari is best for touring?">Which Ferrari is
+              best for touring?</button>
+            <button class="prompt-chip" type="button" data-prompt="Compare the 296 GTB and SF90 Spider">Compare the 296
+              GTB and SF90 Spider</button>
+            <button class="prompt-chip" type="button" data-prompt="What does 12Cilindri mean?">What does 12Cilindri
+              mean?</button>
+          </div>
+          <p class="concierge-note"><span class="status-dot"></span> Offline archive edition · answers composed from
+            this collection</p>
+        </div>
+
+        <div class="chat" data-reveal style="--d:100ms">
+          <div class="chat-head">
+            <div class="chat-identity">
+              <span class="chat-avatar"><svg class="icon" aria-hidden="true">
+                  <use href="#i-spark" />
+                </svg></span>
+              <div>
+                <h3>Ferrari concierge</h3>
+                <p><span class="status-dot"></span> Archive intelligence / online</p>
+              </div>
+            </div>
+            <span class="chat-chip">Local edition</span>
+          </div>
+
+          <div class="chat-body" id="chatBody" role="log" aria-live="polite"
+            aria-label="Conversation with the archive concierge">
+            <div class="chat-msg chat-msg--assistant">
+              <p>Ciao. Ask me about a Ferrari model, a performance figure, or the differences between two cars in the
+                archive.</p>
+            </div>
+          </div>
+
+          <div class="chat-input-row">
+            <form class="chat-form" id="chatForm">
+              <input type="text" id="chatInput" placeholder="Ask about a model or spec…" autocomplete="off"
+                aria-label="Ask the Ferrari archive assistant" maxlength="240" />
+              <button class="chat-send" type="submit" id="chatSend" aria-label="Send message">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-send" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-lockup">
+            <span class="brand-shield brand-shield--lg">F</span>
+            <div>
+              <p class="footer-word">Ferrari</p>
+              <p class="footer-sub">Models archive</p>
+            </div>
+          </div>
+          <p class="footer-tagline">The art of motion,<br />indexed in Maranello.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <span class="footer-label">Explore</span>
+            <a href="#collection">Collection</a>
+            <a href="#philosophy">Philosophy</a>
+            <a href="#history">Heritage</a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-label">Archive</span>
+            <a href="#atelier">Atelier</a>
+            <a href="#intel">Ferrari intel</a>
+            <a href="#concierge">Concierge</a>
+          </div>
+          <div class="footer-col footer-col--note">
+            <span class="footer-label">A note</span>
+            <p>An independent editorial catalog. Not affiliated with Ferrari S.p.A.</p>
+          </div>
+        </div>
+
+        <button class="to-top" type="button" id="toTop" aria-label="Back to top">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-arrow-down" />
+          </svg>
+          <span>Top</span>
+        </button>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© MMXXVI Ferrari Archive</span>
+        <span class="footer-mid">Specs &amp; prices indicative · Built for the road ahead</span>
+        <span class="footer-shield"><svg class="icon" aria-hidden="true">
+            <use href="#i-shield" />
+          </svg> Editorial archive</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating compare dock -->
+  <div class="compare-dock" id="compareDock" aria-hidden="true">
+    <div class="dock-inner">
+      <span class="dock-label"><i></i> Shortlist <b id="dockCount">0</b></span>
+      <div class="dock-thumbs" id="dockThumbs"></div>
+      <button class="dock-open" type="button" id="dockOpen">
+        Compare
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-arrow-right" />
+        </svg>
+      </button>
+      <button class="dock-clear" type="button" id="dockClear" aria-label="Clear comparison">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-x" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search palette -->
+  <div class="overlay overlay--search" id="searchOverlay" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-overlay="searchOverlay"></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <h2 class="sr-only" id="searchTitle">Search the archive</h2>
+      <div class="search-bar">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-search" />
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search models, families, eras…" autocomplete="off"
+          spellcheck="false" aria-label="Search models, families and eras" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hints">
+        <span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to open</span>
+        <span class="search-hint-brand">Ferrari Archive</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved models drawer -->
+  <div class="overlay overlay--drawer" id="favoritesOverlay" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-overlay="favoritesOverlay"></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="favoritesTitle">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-index">Pit</span> / Your garage</p>
+          <h2 id="favoritesTitle">Saved models</h2>
+        </div>
+        <button class="panel-close" type="button" data-close-overlay="favoritesOverlay" aria-label="Close saved models">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-x" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-list" id="favoritesList"></div>
+      <div class="drawer-foot">
+        <span id="favoriteFootNote">Nothing saved yet.</span>
+        <button class="text-btn" type="button" id="clearFavorites">Clear all</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Model dossier -->
+  <div class="overlay overlay--modal" id="dossierOverlay" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-overlay="dossierOverlay"></div>
+    <div class="dossier-panel" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" tabindex="-1">
+      <button class="panel-close" type="button" data-close-overlay="dossierOverlay" aria-label="Close model dossier">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-x" />
+        </svg>
+      </button>
+
+      <div class="dossier-grid">
+        <div class="dossier-media">
+          <div class="dossier-image-wrap">
+            <img id="dossierImage" src="assets/12cilindri.jpg" alt="" />
+          </div>
+          <div class="dossier-media-grad" aria-hidden="true"></div>
+          <div class="dossier-gallery">
+            <div class="dossier-thumbs" id="dossierThumbs" role="group" aria-label="Gallery views"></div>
+            <div class="dossier-arrows">
+              <button class="gallery-arrow" type="button" id="galleryPrev" aria-label="Previous gallery view">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-chevron-left" />
+                </svg>
+              </button>
+              <span class="gallery-count" id="galleryCount">01 / 03</span>
+              <button class="gallery-arrow" type="button" id="galleryNext" aria-label="Next gallery view">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-chevron-right" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dossier-body" id="dossierBody">
+          <div class="dossier-kicker">
+            <span class="dossier-family" id="dossierFamily">Grand Tourer</span>
+            <span class="dossier-year" id="dossierYear">2024—</span>
+          </div>
+          <h2 class="dossier-title" id="dossierTitle">12Cilindri</h2>
+          <p class="dossier-tag" id="dossierTag">The V12 returns</p>
+          <p class="dossier-blurb" id="dossierBlurb"></p>
+
+          <div class="dossier-stats" id="dossierStats"></div>
+
+          <div class="dossier-engine">
+            <div class="engine-head">
+              <span class="config-label config-label--dark">Engine dossier</span>
+              <span class="engine-note">Indicative figures</span>
+            </div>
+            <div class="engine-grid" id="engineSpecs"></div>
+          </div>
+
+          <div class="dossier-meta">
+            <div><span>Engine</span><strong id="dossierEngineLabel">6.5L V12</strong></div>
+            <div><span>Indicative price</span><strong id="dossierPrice">€395,000 est.</strong></div>
+          </div>
+
+          <div class="dossier-actions">
+            <button class="btn btn--outline btn--small" type="button" id="dossierSave">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-heart" />
+              </svg>
+              <span>Save</span>
+            </button>
+            <button class="btn btn--outline btn--small" type="button" id="dossierCompare">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-compare" />
+              </svg>
+              <span>Compare</span>
+            </button>
+            <button class="btn btn--solid btn--small" type="button" id="dossierConfigure">
+              Configure in atelier
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-arrow-up-right" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="dossier-nav">
+            <button type="button" id="dossierPrev">
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-chevron-left" />
+              </svg>
+              <span>Previous</span>
+            </button>
+            <span id="dossierCounter">01 / 12</span>
+            <button type="button" id="dossierNext">
+              <span>Next chassis</span>
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-chevron-right" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison overlay -->
+  <div class="overlay overlay--compare" id="compareOverlay" aria-hidden="true">
+    <div class="overlay-backdrop" data-close-overlay="compareOverlay"></div>
+    <div class="compare-panel" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+      <div class="compare-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-index">Pit</span> / Your shortlist</p>
+          <h2 id="compareTitle">Side by side.</h2>
+        </div>
+        <div class="compare-head-actions">
+          <button class="text-btn text-btn--light" type="button" id="compareAdd">Add a model</button>
+          <button class="panel-close" type="button" data-close-overlay="compareOverlay" aria-label="Close comparison">
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-x" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="compare-scroll" id="compareContent"></div>
+      <div class="compare-foot">
+        <span><svg class="icon" aria-hidden="true">
+            <use href="#i-shield" />
+          </svg> Figures are editorial and indicative.</span>
+        <button class="text-btn text-btn--light" type="button" id="compareClear">Clear shortlist</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/extras.js" defer></script>
+</body>
+
+</html>
